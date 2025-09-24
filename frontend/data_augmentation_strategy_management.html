@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据增强策略管理</title>
+  <link rel='stylesheet' href='/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='/css/bootstrap-theme.min.css'>
+</head>
+<body>
+  <div class='search-card'>
+    <div class="panel-heading">
+      <h3 class="panel-title">数据增强策略管理</h3>
+    <div class="panel-heading">
+    <div class='search-body'>
+      <div class='search-form-item'>
+        <label>增强策略ID</label>
+        <input class='form-control' id="strategy_id'" placeholder="增强策略ID" />
+      </div>
+      <div class='search-form-item'>
+        <label>描述信息</label>
+        <input class='form-control' id="description'" placeholder="描述信息" />
+      </div>
+      <div class='search-form-item'>
+        <label>参数配置</label>
+        <input class='form-control' id="parameters'" placeholder="参数配置" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据类型</label>
+        <input class='form-control' id="data_type'" placeholder="数据类型" />
+      </div>
+      <div class='search-form-item'>
+        <label>创建时间</label>
+        <input class='form-control' id="created_at'" placeholder="创建时间" />
+      </div>
+      <div class='search-form-item'>
+        <label>启用状态</label>
+        <input class='form-control' id="enabled'" placeholder="启用状态" />
+      </div>
+      <div class='search-form-item'>
+        <label>更新时间</label>
+        <input class='form-control' id="updated_at'" placeholder="更新时间" />
+      </div>
+      <div class='search-form-item'>
+        <label>策略名称</label>
+        <input class='form-control' id="strategy_name'" placeholder="策略名称" />
+      </div>
+      <div class='search-form-item'>
+        <label>应用频率</label>
+        <input class='form-control' id="application_frequency'" placeholder="应用频率" />
+      </div>
+      <div class='search-form-item'>
+        <label>增强方法</label>
+        <input class='form-control' id="augmentation_method'" placeholder="增强方法" />
+      </div>
+      <div class='search-form-item'>
+        <label>适用场景</label>
+        <input class='form-control' id="应用场景'" placeholder="适用场景" />
+      </div>
+      <button id="searchBtn"></button>
+      <button id="GenerateBtn">新增</button>
+    </div>
+  </div>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <td>增强策略ID</td>
+      <td>描述信息</td>
+      <td>参数配置</td>
+      <td>数据类型</td>
+      <td>创建时间</td>
+      <td>启用状态</td>
+      <td>更新时间</td>
+      <td>策略名称</td>
+      <td>应用频率</td>
+      <td>增强方法</td>
+      <td>适用场景</td>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  <div id='pagination'></div>
+  <div class="modal fade" id="roleModal" tabindex="-1" role="dialog" aria-labelledby="roleModalLabel">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title" id="roleModalLabel">编辑数据增强策略管理</h4>
+        </div>
+         <div class="dataaugmentationstrategymanagement">
+          <form id="dataaugmentationstrategymanagementForm">
+            <div class='form-item'>
+              <input id="strategy_id"  placeholder="增强策略ID">
+             </div>
+            <div class='form-item'>
+              <input id="description"  placeholder="描述信息">
+             </div>
+            <div class='form-item'>
+              <input id="parameters"  placeholder="参数配置">
+             </div>
+            <div class='form-item'>
+              <input id="data_type"  placeholder="数据类型">
+             </div>
+            <div class='form-item'>
+              <input id="created_at"  placeholder="创建时间">
+             </div>
+            <div class='form-item'>
+              <input id="enabled"  placeholder="启用状态">
+             </div>
+            <div class='form-item'>
+              <input id="updated_at"  placeholder="更新时间">
+             </div>
+            <div class='form-item'>
+              <input id="strategy_name"  placeholder="策略名称">
+             </div>
+            <div class='form-item'>
+              <input id="application_frequency"  placeholder="应用频率">
+             </div>
+            <div class='form-item'>
+              <input id="augmentation_method"  placeholder="增强方法">
+             </div>
+            <div class='form-item'>
+              <input id="应用场景"  placeholder="适用场景">
+             </div>
+          </form>
+          <div class="modal-footer">
+            <button id="btnSave">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+<script src='/jquery-1.8.3.min.js'></script>
+<script src='/jquery.twbsPagination.min.js'></script>
+<script src='/bootstrap.min.js'></script>
+<script>
+$(document).ready(function(){
+  var currentPage = 1;
+  var pageSize = 1;
+  dataaugmentationstrategymanagement_query();
+  $('#searchBtn').click(function(){
+    currentPage = 1;
+    dataaugmentationstrategymanagement_query();
+  });
+  $('#addBtn').click(function() {
+    $('#strategy_id').val('');
+    $('#description').val('');
+    $('#parameters').val('');
+    $('#data_type').val('');
+    $('#created_at').val('');
+    $('#enabled').val('');
+    $('#updated_at').val('');
+    $('#strategy_name').val('');
+    $('#application_frequency').val('');
+    $('#augmentation_method').val('');
+    $('#应用场景').val('');
+    $('#dataaugmentationstrategymanagementModel').modal('show');
+  });
+  $('#saveBtn').click(function() {
+    entity_dataaugmentationstrategymanagement_edit();
+  });
+  function  dataaugmentationstrategymanagementExtract(id) {
+    let url ="/dataaugmentationstrategymanagement/dataaugmentationstrategymanagementExtract";
+    url+="?"
+    url +="strategy_id=" +id;
+    $.ajax(
+      url: url,
+      type:"get",
+      success: function (val) {
+        if(val.code == 200){
+        let dataaugmentationstrategymanagementdata;
+            $('#strategy_id').val(dataaugmentationstrategymanagement.strategy_id);
+            $('#description').val(dataaugmentationstrategymanagement.description);
+            $('#parameters').val(dataaugmentationstrategymanagement.parameters);
+            $('#data_type').val(dataaugmentationstrategymanagement.data_type);
+            $('#created_at').val(dataaugmentationstrategymanagement.created_at);
+            $('#enabled').val(dataaugmentationstrategymanagement.enabled);
+            $('#updated_at').val(dataaugmentationstrategymanagement.updated_at);
+            $('#strategy_name').val(dataaugmentationstrategymanagement.strategy_name);
+            $('#application_frequency').val(dataaugmentationstrategymanagement.application_frequency);
+            $('#augmentation_method').val(dataaugmentationstrategymanagement.augmentation_method);
+            $('#应用场景').val(dataaugmentationstrategymanagement.应用场景);
+        }
+      },
+    )
+  }
+  function initTable(DataAugmentationStrategyManagementList) {
+    if (!DataAugmentationStrategyManagementList || DataAugmentationStrategyManagementList.length == 0) {
+      return;
+    }
+    let dataaugmentationstrategymanagementHtml = "";
+    $.each(DataAugmentationStrategyManagementList, function(index, item) {
+      dataaugmentationstrategymanagementHtml +="<tr>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.strategy_id+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.description+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.parameters+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.data_type+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.created_at+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.enabled+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.updated_at+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.strategy_name+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.application_frequency+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.augmentation_method+ "</td>";
+      dataaugmentationstrategymanagementHtml +="<td>" + item.适用场景+ "</td>";
+      dataaugmentationstrategymanagementHtml += "<td>";
+      dataaugmentationstrategymanagementHtml += "<button class='edit-btn' data-id='item'</button>";
+      dataaugmentationstrategymanagementHtml += "<button class='del-btn' data-id='item'</button>";
+      dataaugmentationstrategymanagementHtml += "</td>";
+      dataaugmentationstrategymanagementHtml+="</tr>";
+    });
+    $('#DataAugmentationStrategyManagementList').html(dataaugmentationstrategymanagementHtml);
+    $('.edit-btn').click(function(){
+      var DataAugmentationStrategyManagementId = $(this).data('id');
+      entity_dataaugmentationstrategymanagement_edit(DataAugmentationStrategyManagementId);
+    });
+    $('.del-btn').click(function(){
+      var DataAugmentationStrategyManagementId = $(this).data('id');
+      fields_dataaugmentationstrategymanagement_sync(DataAugmentationStrategyManagementId);
+    });
+  }
+    function  entity_dataaugmentationstrategymanagement_edit() {
+    $.post('/dataaugmentationstrategymanagement/entity_dataaugmentationstrategymanagement_edit',
+      {
+        strategy_id:$('#strategy_id').val(),
+        description:$('#description').val(),
+        parameters:$('#parameters').val(),
+        data_type:$('#data_type').val(),
+        created_at:$('#created_at').val(),
+        enabled:$('#enabled').val(),
+        updated_at:$('#updated_at').val(),
+        strategy_name:$('#strategy_name').val(),
+        application_frequency:$('#application_frequency').val(),
+        augmentation_method:$('#augmentation_method').val(),
+        应用场景:$('#应用场景').val(),
+      },
+      function(val) {
+      dataaugmentationstrategymanagement_query();
+    });
+    }
+  function  fields_dataaugmentationstrategymanagement_sync() {
+    if (!confirm('确定要删除这条记录吗？')) {
+      return;
+    }
+    $.getJson('/dataaugmentationstrategymanagement/fields_dataaugmentationstrategymanagement_sync',
+      {
+      strategy_id:$('#strategy_id').val(),
+      description:$('#description').val(),
+      parameters:$('#parameters').val(),
+      data_type:$('#data_type').val(),
+      created_at:$('#created_at').val(),
+      enabled:$('#enabled').val(),
+      updated_at:$('#updated_at').val(),
+      strategy_name:$('#strategy_name').val(),
+      application_frequency:$('#application_frequency').val(),
+      augmentation_method:$('#augmentation_method').val(),
+      应用场景:$('#应用场景').val(),
+      },
+      function(data) {
+    dataaugmentationstrategymanagement_query();();
+    });
+  }
+  function bindPage(total) {
+    if(total > 0) {
+      $('#pagination').twbsPagination({
+        totalPages: Math.ceil(total / pageSize),
+        visiblePages: 5,
+        startPage: currentPage,
+        onPageClick: function(event, page) {
+          if (currentPage != page) {
+            currentPage = page;
+            dataaugmentationstrategymanagement_query();
+          }
+        }
+      });
+    }
+    var start = (currentPage - 1) * pageSize + 1;
+    var end = Math.min(currentPage * pageSize, total);
+    $('#pageInfo').text('显示 ' + start + ' 到 ' + end + ' 条，共 ' + total + ' 条记录');
+  }
+  function dataaugmentationstrategymanagement_query(){
+    var DataAugmentationStrategyManagementParams = {
+    $.getJson('/dataaugmentationstrategymanagement/dataaugmentationstrategymanagement_query',
+      {
+      strategy_id:$('#strategy_id').val(),
+      description:$('#description').val(),
+      parameters:$('#parameters').val(),
+      data_type:$('#data_type').val(),
+      created_at:$('#created_at').val(),
+      enabled:$('#enabled').val(),
+      updated_at:$('#updated_at').val(),
+      strategy_name:$('#strategy_name').val(),
+      application_frequency:$('#application_frequency').val(),
+      augmentation_method:$('#augmentation_method').val(),
+      应用场景:$('#应用场景').val(),
+      page:currentPage,
+      pageSize:pageSize,
+      },
+      function(val) {
+          initTable();
+          bindPage();
+    });
+  }
+});
+</script>

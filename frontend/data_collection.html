@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据采集</title>
+  <link rel='stylesheet' href='/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='/css/bootstrap-theme.min.css'>
+</head>
+<body>
+  <div class='query-container'>
+    <div class="panel-heading">
+      <h3 class="panel-title">数据采集</h3>
+    <div class="panel-heading">
+    <div class='search-body'>
+      <div class='search-form-item'>
+        <label>采集方式</label>
+        <input class='form-control' id="collection_method'" placeholder="采集方式" />
+      </div>
+      <div class='search-form-item'>
+        <label>采集频率</label>
+        <input class='form-control' id="collection_frequency'" placeholder="采集频率" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据大小</label>
+        <input class='form-control' id="data_size'" placeholder="数据大小" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据来源</label>
+        <input class='form-control' id="source'" placeholder="数据来源" />
+      </div>
+      <div class='search-form-item'>
+        <label>采集时间</label>
+        <input class='form-control' id="collection_time'" placeholder="采集时间" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据类型</label>
+        <input class='form-control' id="data_type'" placeholder="数据类型" />
+      </div>
+      <div class='search-form-item'>
+        <label>采集状态</label>
+        <input class='form-control' id="collection_status'" placeholder="采集状态" />
+      </div>
+      <div class='search-form-item'>
+        <label>责任人</label>
+        <input class='form-control' id="responsible_person'" placeholder="责任人" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据描述</label>
+        <input class='form-control' id="description'" placeholder="数据描述" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据格式</label>
+        <input class='form-control' id="data_format'" placeholder="数据格式" />
+      </div>
+      <div class='search-form-item'>
+        <label>备注</label>
+        <input class='form-control' id="remarks'" placeholder="备注" />
+      </div>
+      <button id="queryBtn">搜索</button>
+      <button id="CreateBtn">新增</button>
+    </div>
+  </div>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <td>采集方式</td>
+      <td>采集频率</td>
+      <td>数据大小</td>
+      <td>数据来源</td>
+      <td>采集时间</td>
+      <td>数据类型</td>
+      <td>采集状态</td>
+      <td>责任人</td>
+      <td>数据描述</td>
+      <td>数据格式</td>
+      <td>备注</td>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  <div id='pagination'></div>
+  <div class="modal fade" id="roleModal" tabindex="-1" role="dialog" aria-labelledby="roleModalLabel">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title" id="roleModalLabel">编辑数据采集</h4>
+        </div>
+         <div class="datacollection">
+          <form id="datacollectionForm">
+            <div class='form-item'>
+              <input id="collection_method"  placeholder="采集方式">
+             </div>
+            <div class='form-item'>
+              <input id="collection_frequency"  placeholder="采集频率">
+             </div>
+            <div class='form-item'>
+              <input id="data_size"  placeholder="数据大小">
+             </div>
+            <div class='form-item'>
+              <input id="source"  placeholder="数据来源">
+             </div>
+            <div class='form-item'>
+              <input id="collection_time"  placeholder="采集时间">
+             </div>
+            <div class='form-item'>
+              <input id="data_type"  placeholder="数据类型">
+             </div>
+            <div class='form-item'>
+              <input id="collection_status"  placeholder="采集状态">
+             </div>
+            <div class='form-item'>
+              <input id="responsible_person"  placeholder="责任人">
+             </div>
+            <div class='form-item'>
+              <input id="description"  placeholder="数据描述">
+             </div>
+            <div class='form-item'>
+              <input id="data_format"  placeholder="数据格式">
+             </div>
+            <div class='form-item'>
+              <input id="remarks"  placeholder="备注">
+             </div>
+          </form>
+          <div class="modal-footer">
+            <button id="btnSave">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+<script src='/jquery-1.9.1.min.js'></script>
+<script src='/jquery.twbsPagination.min.js'></script>
+<script src='/bootstrap.min.js'></script>
+<script>
+$(document).ready(function(){
+  var currentPage = 1;
+  var pageSize = 1;
+  datacollection_query();
+  $('#searchBtn').click(function(){
+    currentPage = 1;
+    datacollection_query();
+  });
+  $('#addBtn').click(function() {
+    $('#collection_method').val('');
+    $('#collection_frequency').val('');
+    $('#data_size').val('');
+    $('#source').val('');
+    $('#collection_time').val('');
+    $('#data_type').val('');
+    $('#collection_status').val('');
+    $('#responsible_person').val('');
+    $('#description').val('');
+    $('#data_format').val('');
+    $('#remarks').val('');
+    $('#datacollectionModel').modal('show');
+  });
+  $('#saveBtn').click(function() {
+    entity_datacollection_edit();
+  });
+  function  datacollectionExtract(id) {
+    $.getJson('/datacollection/datacollectionExtract',
+      {
+      collection_method:id,
+      },
+      function(result) {
+        let datacollectionval;();
+            $('#collection_method').val(datacollection.collection_method);();
+            $('#collection_frequency').val(datacollection.collection_frequency);();
+            $('#data_size').val(datacollection.data_size);();
+            $('#source').val(datacollection.source);();
+            $('#collection_time').val(datacollection.collection_time);();
+            $('#data_type').val(datacollection.data_type);();
+            $('#collection_status').val(datacollection.collection_status);();
+            $('#responsible_person').val(datacollection.responsible_person);();
+            $('#description').val(datacollection.description);();
+            $('#data_format').val(datacollection.data_format);();
+            $('#remarks').val(datacollection.remarks);();
+    });
+  }
+  function  fields_datacollection_sync() {
+    if (!confirm('确定要删除这条记录吗？')) {
+      return;
+    }
+    $.getJson('/datacollection/fields_datacollection_sync',
+      {
+      collection_method:$('#collection_method').val(),
+      collection_frequency:$('#collection_frequency').val(),
+      data_size:$('#data_size').val(),
+      source:$('#source').val(),
+      collection_time:$('#collection_time').val(),
+      data_type:$('#data_type').val(),
+      collection_status:$('#collection_status').val(),
+      responsible_person:$('#responsible_person').val(),
+      description:$('#description').val(),
+      data_format:$('#data_format').val(),
+      remarks:$('#remarks').val(),
+      },
+      function(result) {
+    datacollection_query();();
+    });
+  }
+    function  entity_datacollection_edit() {
+    let url ="/datacollection/entity_datacollection_edit";
+    url+="?"
+    url +="collection_method=" +$('#collection_method').val();
+    url +="&collection_frequency=" + $('#collection_frequency').val();
+    url +="&data_size=" + $('#data_size').val();
+    url +="&source=" + $('#source').val();
+    url +="&collection_time=" + $('#collection_time').val();
+    url +="&data_type=" + $('#data_type').val();
+    url +="&collection_status=" + $('#collection_status').val();
+    url +="&responsible_person=" + $('#responsible_person').val();
+    url +="&description=" + $('#description').val();
+    url +="&data_format=" + $('#data_format').val();
+    url +="&remarks=" + $('#remarks').val();
+    $.ajax(
+      url: url,
+      type:"post",
+      success: function (val) {
+        if(val.code == 200){
+    datacollection_query();
+        }
+      },
+    )
+    }
+  function bindPage(total) {
+    if(total > 0) {
+      $('#pagination').twbsPagination({
+        totalPages: Math.ceil(total / pageSize),
+        visiblePages: 5,
+        startPage: currentPage,
+        onPageClick: function(event, page) {
+          if (currentPage != page) {
+            currentPage = page;
+            datacollection_query();
+          }
+        }
+      });
+    }
+    var start = (currentPage - 1) * pageSize + 1;
+    var end = Math.min(currentPage * pageSize, total);
+    $('#pageInfo').text('显示 ' + start + ' 到 ' + end + ' 条，共 ' + total + ' 条记录');
+  }
+  function initTable(DataCollectionData) {
+    if(DataCollectionData && DataCollectionData.length > 0) {
+      let datacollectionHtml = "";
+      DataCollectionData.forEach((item, index) => {
+        datacollectionHtml +="<tr>";
+        datacollectionHtml +="<td>" + item.collection_method+ "</td>";
+        datacollectionHtml +="<td>" + item.collection_frequency+ "</td>";
+        datacollectionHtml +="<td>" + item.data_size+ "</td>";
+        datacollectionHtml +="<td>" + item.source+ "</td>";
+        datacollectionHtml +="<td>" + item.collection_time+ "</td>";
+        datacollectionHtml +="<td>" + item.data_type+ "</td>";
+        datacollectionHtml +="<td>" + item.collection_status+ "</td>";
+        datacollectionHtml +="<td>" + item.responsible_person+ "</td>";
+        datacollectionHtml +="<td>" + item.description+ "</td>";
+        datacollectionHtml +="<td>" + item.data_format+ "</td>";
+        datacollectionHtml +="<td>" + item.remarks+ "</td>";
+        datacollectionHtml += "<td>";
+        datacollectionHtml += "<button class='edit-btn' data-id='item'</button>";
+        datacollectionHtml += "<button class='del-btn' data-id='item'</button>";
+        datacollectionHtml += "</td>";
+        datacollectionHtml+="</tr>";
+      });
+      $('#DataCollectionData').html(datacollectionHtml);
+      $('.edit-btn').click(function(){
+        var DataCollectionId = $(this).data('id');
+        entity_datacollection_edit(DataCollectionId);
+      });
+      $('.del-btn').click(function(){
+        var DataCollectionId = $(this).data('id');
+        fields_datacollection_sync(DataCollectionId);
+      });
+    }
+  }
+  function datacollection_query(){
+    var DataCollectionParams = {
+    $.getJson('/datacollection/datacollection_query',
+      {
+      collection_method:$('#collection_method').val(),
+      collection_frequency:$('#collection_frequency').val(),
+      data_size:$('#data_size').val(),
+      source:$('#source').val(),
+      collection_time:$('#collection_time').val(),
+      data_type:$('#data_type').val(),
+      collection_status:$('#collection_status').val(),
+      responsible_person:$('#responsible_person').val(),
+      description:$('#description').val(),
+      data_format:$('#data_format').val(),
+      remarks:$('#remarks').val(),
+      page:currentPage,
+      pageSize:pageSize,
+      },
+      function(res) {
+          bindPage();
+          initTable();
+    });
+  }
+});
+</script>

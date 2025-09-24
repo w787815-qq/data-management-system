@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据标注</title>
+  <link rel='stylesheet' href='/css/bootstrap.min.css'>
+  <link rel='stylesheet' href='/css/bootstrap-theme.min.css'>
+</head>
+<body>
+  <div class='search-container'>
+    <div class="panel-heading">
+      <h3 class="panel-title">数据标注</h3>
+    <div class="panel-heading">
+    <div class='search-body'>
+      <div class='search-form-item'>
+        <label>数据优先级</label>
+        <input class='form-control' id="data_priority'" placeholder="数据优先级" />
+      </div>
+      <div class='search-form-item'>
+        <label>标注类型</label>
+        <input class='form-control' id="annotation_type'" placeholder="标注类型" />
+      </div>
+      <div class='search-form-item'>
+        <label>标注人员ID</label>
+        <input class='form-control' id="annotator_id'" placeholder="标注人员ID" />
+      </div>
+      <div class='search-form-item'>
+        <label>数据来源</label>
+        <input class='form-control' id="data_source'" placeholder="数据来源" />
+      </div>
+      <div class='search-form-item'>
+        <label>审核状态</label>
+        <input class='form-control' id="review_status'" placeholder="审核状态" />
+      </div>
+      <div class='search-form-item'>
+        <label>标注结果</label>
+        <input class='form-control' id="annotation_result'" placeholder="标注结果" />
+      </div>
+      <div class='search-form-item'>
+        <label>标注任务编号</label>
+        <input class='form-control' id="task_id'" placeholder="标注任务编号" />
+      </div>
+      <div class='search-form-item'>
+        <label>标注时间</label>
+        <input class='form-control' id="annotation_time'" placeholder="标注时间" />
+      </div>
+      <div class='search-form-item'>
+        <label>原始数据内容</label>
+        <input class='form-control' id="raw_data'" placeholder="原始数据内容" />
+      </div>
+      <div class='search-form-item'>
+        <label>备注信息</label>
+        <input class='form-control' id="remark'" placeholder="备注信息" />
+      </div>
+      <button id="searchBtn">搜索</button>
+      <button id="CreateBtn">新增</button>
+    </div>
+  </div>
+  <table class="table table-bordered table-hover">
+    <thead>
+      <td>数据优先级</td>
+      <td>标注类型</td>
+      <td>标注人员ID</td>
+      <td>数据来源</td>
+      <td>审核状态</td>
+      <td>标注结果</td>
+      <td>标注任务编号</td>
+      <td>标注时间</td>
+      <td>原始数据内容</td>
+      <td>备注信息</td>
+    </thead>
+    <tbody>
+    </tbody>
+  </table>
+  <div id='pagination'></div>
+  <div class="modal fade" id="roleModal" tabindex="-1" role="dialog" aria-labelledby="roleModalLabel">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h4 class="modal-title" id="roleModalLabel">编辑数据标注</h4>
+        </div>
+         <div class="dataannotation">
+          <form id="dataannotationForm">
+            <div class='form-item'>
+              <input id="data_priority"  placeholder="数据优先级">
+             </div>
+            <div class='form-item'>
+              <input id="annotation_type"  placeholder="标注类型">
+             </div>
+            <div class='form-item'>
+              <input id="annotator_id"  placeholder="标注人员ID">
+             </div>
+            <div class='form-item'>
+              <input id="data_source"  placeholder="数据来源">
+             </div>
+            <div class='form-item'>
+              <input id="review_status"  placeholder="审核状态">
+             </div>
+            <div class='form-item'>
+              <input id="annotation_result"  placeholder="标注结果">
+             </div>
+            <div class='form-item'>
+              <input id="task_id"  placeholder="标注任务编号">
+             </div>
+            <div class='form-item'>
+              <input id="annotation_time"  placeholder="标注时间">
+             </div>
+            <div class='form-item'>
+              <input id="raw_data"  placeholder="原始数据内容">
+             </div>
+            <div class='form-item'>
+              <input id="remark"  placeholder="备注信息">
+             </div>
+          </form>
+          <div class="modal-footer">
+            <button id="btnSave">保存</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

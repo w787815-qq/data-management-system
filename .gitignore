@@ -1,0 +1,7 @@
+# Ignore sensitive files
+*.env
+*.log
+/config
+*.db
+/target
+*.class
